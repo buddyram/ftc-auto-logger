@@ -1,0 +1,4 @@
+# JitPack defaults to an old JDK; the Gradle wrapper-less build needs a modern
+# one even though the output targets Java 8.
+jdk:
+  - openjdk17

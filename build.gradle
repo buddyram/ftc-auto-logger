@@ -1,0 +1,29 @@
+// A plain Java library, not an Android one: AutoLogger touches no Android APIs,
+// so a normal JAR keeps the build simple and still drops straight into an FTC
+// project.
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+group = 'com.github.buddyram'
+version = '1.0.0'
+
+java {
+    // FTC robot controller projects target Java 8. Anything newer will not
+    // compile into a TeamCode module.
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+    withSourcesJar()
+}
+
+// JitPack builds from this task, so it has to be present for the coordinate
+// com.github.buddyram:ftc-auto-logger to resolve.
+publishing {
+    publications {
+        release(MavenPublication) {
+            from components.java
+            artifactId = 'ftc-auto-logger'
+        }
+    }
+}
